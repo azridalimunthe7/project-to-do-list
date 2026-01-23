@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To do list app</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <!-- LEFT -->
+      <section class="hero">
+        <h1>
+          Hi,<br />
+          This is<br />
+          <span>To Do List App</span>
+        </h1>
+        <p>Buat harimu lebih fokus dan produktif!!</p>
+
+        <div class="input-card">
+          <label for="text"><h3>Aktivitas:</h3></label>
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Tambahkan kegiatan..."
+          />
+          <label for="date"><h3>Tanggal:</h3></label>
+          <input type="date" id="taskDate" />
+          <label for="priority"><h3>Prioritas:</h3></label>
+          <select id="taskPriority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+          <button id="addTask">Tambah</button>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="todo">
+        <div class="card">
+          <h2>📌 To-Do List</h2>
+          <button id="clearTaskList" class="btn-clear">Hapus Semua</button>
+          <ul id="taskList"></ul>
+        </div>
+
+        <div class="card">
+          <h2>✅ Selesai</h2>
+          <button id="clearDoneList" class="btn-clear">Hapus Semua</button>
+          <ul id="doneList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

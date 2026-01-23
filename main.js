@@ -1,75 +1,94 @@
-// Ambil elemen
-const partInput = document.getElementById("partInput");
-const addButton = document.getElementById("addButton");
-const activityList = document.getElementById("activityList");
-const activityDone = document.getElementById("activityDone");
-const clearAllButton = document.getElementById("clearAllButton");
-const prioritySelect = document.getElementById("priority");
-const inputDate = document.getElementById("inputDate");
+/* === Pengambilan Element === */
+const taskInput = document.getElementById("taskInput");
+const taskDate = document.getElementById("taskDate");
+const taskPriority = document.getElementById("taskPriority");
+const addTask = document.getElementById("addTask");
 
-// Tambahkan tugas baru
-addButton.addEventListener("click", addTask);
-partInput.addEventListener("keypress", function (e) {
-  if (e.key === "Enter") addTask();
-});
+const taskList = document.getElementById("taskList");
+const doneList = document.getElementById("doneList");
 
-function addTask() {
-  const taskText = partInput.value.trim();
-  const dateValue = inputDate.value;
-  const priorityValue = prioritySelect.value;
+const clearTaskListBtn = document.getElementById("clearTaskList");
+const clearDoneListBtn = document.getElementById("clearDoneList");
 
-  if (taskText === "") return;
-  if (dateValue === "") return;
+/* === Tombol Hapus Semua di TaskList === */
+clearTaskListBtn.onclick = () => {
+  taskList.innerHTML = "";
+};
+
+/* === Tombol Hapus Semua di DoneList === */
+clearDoneListBtn.onclick = () => {
+  doneList.innerHTML = "";
+};
+
+/* === Tombol Tambah === */
+addTask.addEventListener("click", () => {
+  if (taskInput.value === "") return alert("Task harus diisi");
 
   const li = document.createElement("li");
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
 
-  const span = document.createElement("span");
-  span.textContent = `${taskText} — ${dateValue} — Prioritas: ${priorityValue}`;
+  const content = document.createElement("div");
+  content.classList.add("task-content");
 
-  // Tombol hapus satu per satu
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Hapus";
-  deleteBtn.style.marginLeft = "10px";
-  deleteBtn.style.color = "white";
-  deleteBtn.style.backgroundColor = "red";
-  deleteBtn.style.border = "none";
-  deleteBtn.style.borderRadius = "5px";
-  deleteBtn.style.cursor = "pointer";
+  const info = document.createElement("div");
+  info.innerHTML = `
+    <strong>${taskInput.value}</strong><br />
+    <small>${taskDate.value || "Tanpa tanggal"}</small>
+  `;
 
-  // Event tombol hapus
-  deleteBtn.addEventListener("click", function () {
+  const badge = document.createElement("span");
+  badge.classList.add("badge", taskPriority.value.toLowerCase());
+  badge.textContent = taskPriority.value;
+
+  content.appendChild(info);
+  content.appendChild(badge);
+
+  const actions = document.createElement("div");
+  actions.classList.add("actions");
+
+  const btnDone = document.createElement("button");
+  btnDone.textContent = "✓ Selesai";
+  btnDone.classList.add("btn-done");
+
+  const btnDelete = document.createElement("button");
+  btnDelete.textContent = "X Hapus";
+  btnDelete.classList.add("btn-delete");
+
+  actions.appendChild(btnDone);
+  actions.appendChild(btnDelete);
+
+  /* Tombol Selesai */
+  btnDone.onclick = () => {
+    li.classList.add("completed");
+    const doneItem = li.cloneNode(true);
+    doneItem.classList.remove("completed");
+
+    const doneActions = doneItem.querySelector(".actions");
+    doneActions.innerHTML = "";
+
+    const doneDeleteBtn = document.createElement("button");
+    doneDeleteBtn.textContent = "X Hapus";
+    doneDeleteBtn.classList.add("btn-delete");
+
+    doneDeleteBtn.onclick = () => {
+      doneItem.remove();
+    };
+
+    doneActions.appendChild(doneDeleteBtn);
+    doneList.appendChild(doneItem);
+    btnDone.disabled = true;
+  };
+
+  /* Tombol Hapus */
+  btnDelete.onclick = () => {
     li.remove();
-  });
+  };
 
-  // Event ketika checkbox diklik
-  checkbox.addEventListener("change", function () {
-    if (checkbox.checked) {
-      span.classList.add("completed");
-      activityDone.appendChild(li);
-    } else {
-      span.classList.remove("completed");
-      activityList.appendChild(li);
-    }
-  });
+  li.appendChild(content);
+  li.appendChild(actions);
 
-  // Gabungkan elemen
-  li.appendChild(checkbox);
-  li.appendChild(span);
-  li.appendChild(deleteBtn);
+  taskList.appendChild(li);
 
-  // Masukkan elemen yang sudah digabung ke dalam daftar pekerjaan
-  activityList.appendChild(li);
-
-  // Bersihkan input
-  partInput.value = "";
-  prioritySelect.value = "Low";
-  inputDate.value = "";
-}
-
-// Hapus semua to-do
-clearAllButton.addEventListener("click", function () {
-  activityList.innerHTML = "";
-  activityDone.innerHTML = "";
+  taskInput.value = "";
+  taskDate.value = "";
+  taskPriority.value = "Low";
 });
